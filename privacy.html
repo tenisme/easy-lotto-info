@@ -21,42 +21,110 @@
     h2 { font-size: 1.2rem; margin: 2.25rem 0 .6rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
     p { margin: .55rem 0; }
     .status { color: var(--muted); font-size: .9rem; }
+    .brief { list-style: none; margin: 0 0 .45rem; padding: 0; }
+    .brief li { position: relative; padding-inline-start: .8em; }
+    .brief li::before { content: "· "; position: absolute; inset-inline-start: 0; }
+    summary { width: fit-content; min-height: 2.75rem; padding: .5rem .85rem;
+      border-radius: .45rem; color: var(--link); font-weight: 600; cursor: pointer; }
+    summary:hover { background: var(--page); }
+    summary .when-open, details[open] > summary .when-closed { display: none; }
+    details[open] > summary .when-open { display: inline; }
+    details[open] { padding-bottom: .3rem; }
     a { display: block; width: fit-content; padding: .2rem 0; color: var(--link); text-underline-offset: .2em; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     @media (max-width: 40rem) { main { margin: 0; border: 0; border-radius: 0; } }
   </style>
 </head>
 <body>
   <main>
     <h1>이지로또 개인정보처리방침</h1>
-    <p class="status">검토용 초안 · 시행일 미정</p>
-    <p>이지로또(Easy Lotto)는 회원가입 없이 사용할 수 있습니다. 번호를 만들고 보관할 때와 운영자에게 제보를 보낼 때에는 다음과 같이 정보를 처리합니다.</p>
+    <p class="status">시행일 <time datetime="2026-12-05">2026년 12월 5일</time></p>
+    <p>지우킴은 이지로또(Easy Lotto)를 운영합니다. 이지로또는 회원가입 없이 사용할 수 있으며, 번호를 만들거나 운영자에게 제보를 보낼 때 다음과 같이 정보를 처리합니다.</p>
 
-    <h2>번호와 설정은 어디에 저장되나요?</h2>
-    <p>내 번호, 저장한 조합, 복권 용지, 상세 규칙과 화면 설정은 앱이 기기 안에 저장합니다. 번호 추천도 기기 안에서 이루어집니다. 추첨 결과를 갱신할 때 앱은 동행복권에 필요한 회차를 조회합니다. 이 요청에는 내 번호나 저장한 조합이 포함되지 않습니다. 접속 과정에서 상대 서버에 IP 주소가 전달될 수 있습니다.</p>
-    <p>보관함에서 저장한 항목을 개별적으로 삭제할 수 있습니다. 기기에 저장된 앱 데이터를 모두 지우려면 Android 설정에서 이지로또의 앱 저장공간을 삭제할 수 있습니다.</p>
+    <section aria-labelledby="numbers">
+      <h2 id="numbers">번호와 설정은 어디에 저장되나요?</h2>
+      <ul class="brief" role="list">
+        <li>번호와 설정은 기기 안에 저장합니다.</li>
+        <li>동행복권에서는 추첨 회차만 조회합니다.</li>
+      </ul>
+      <details>
+        <summary aria-describedby="numbers"><span class="when-closed">전문 펼쳐보기</span><span class="when-open">접기</span></summary>
+        <p>내 번호, 저장한 조합, 복권 용지, 상세 규칙과 화면 설정은 앱이 기기 안에 저장합니다. 번호 추천도 기기 안에서 이루어집니다. 추첨 결과를 갱신할 때 앱은 동행복권에 필요한 회차를 조회합니다. 이 요청에는 내 번호나 저장한 조합이 포함되지 않습니다. 접속 과정에서 상대 서버에 IP 주소가 전달될 수 있습니다.</p>
+        <p>보관함에서 저장한 항목을 개별적으로 삭제할 수 있습니다. 기기에 저장된 앱 데이터를 모두 지우려면 Android 설정에서 이지로또의 앱 저장공간을 삭제할 수 있습니다.</p>
+      </details>
+    </section>
 
-    <h2>제보를 보내면 어떤 정보가 전달되나요?</h2>
-    <p>‘버그 제보 및 기능 제안’에서 ‘보내기’를 누르면 문의 종류와 작성한 내용이 전송됩니다. 운영자는 이를 오류 확인과 기능 제안 검토에 사용합니다.</p>
-    <p>답장 받을 이메일을 입력하면 운영자가 답변에 사용합니다. ‘기기 정보 포함’을 선택하면 오류를 재현할 수 있도록 기기 모델명과 Android 버전도 보냅니다. 두 항목을 모두 비워 두어도 제보할 수 있습니다.</p>
+    <section aria-labelledby="feedback">
+      <h2 id="feedback">제보를 보내면 어떤 정보가 전달되나요?</h2>
+      <ul class="brief" role="list">
+        <li>제보할 때 문의 종류와 내용을 보냅니다.</li>
+        <li>이메일과 기기 정보는 선택 사항입니다.</li>
+      </ul>
+      <details>
+        <summary aria-describedby="feedback"><span class="when-closed">전문 펼쳐보기</span><span class="when-open">접기</span></summary>
+        <p>‘버그 제보 및 기능 제안’에서 ‘보내기’를 누르면 문의 종류와 작성한 내용이 전송됩니다. 운영자는 이를 오류 확인과 기능 제안 검토에 사용합니다.</p>
+        <p>답장 받을 이메일을 입력하면 운영자가 답변에 사용합니다. ‘기기 정보 포함’을 선택하면 오류를 재현할 수 있도록 기기 모델명과 Android 버전도 보냅니다. 두 항목을 모두 비워 두어도 제보할 수 있습니다.</p>
+      </details>
+    </section>
 
-    <h2>제보를 어디에서 처리하나요?</h2>
-    <p>이지로또는 제보 접수와 보관을 영국 UXPLUS LTD의 Forminit에 맡깁니다. 제보를 보낼 때 위 항목이 암호화된 연결(HTTPS)을 통해 전송됩니다. Forminit은 제보와 백업을 아일랜드의 Amazon Web Services 서버에 보관합니다. Forminit 문의처는 info@forminit.com입니다.</p>
-    <p>Forminit은 스팸 방지와 접수 경로 확인을 위해 접수 시각, IP 주소, IP로 추정한 지역 등의 접속 정보도 기록합니다. 요청에 포함된 경우 기기·운영체제·브라우저 유형, 유입 주소 및 그 매개변수도 기록할 수 있습니다. 이 접속 정보는 ‘기기 정보 포함’의 선택 여부와 별도로 처리됩니다.</p>
-    <p>국외 전송을 원하지 않으면 제보를 보내지 않고 번호 추천과 보관함을 계속 이용할 수 있습니다.</p>
-    <a href="https://forminit.com/privacy-policy/">Forminit의 제보자 개인정보 처리 안내</a>
-    <a href="https://forminit.com/security/">Forminit의 저장 위치 및 보안 안내</a>
+    <section aria-labelledby="transfer">
+      <h2 id="transfer">제보를 어디에서 처리하나요?</h2>
+      <ul class="brief" role="list">
+        <li>국외 이전에 동의한 뒤 제보를 보냅니다.</li>
+        <li>제보 접수 서비스인 Forminit은 제보 내용을 아일랜드 서버에 보관합니다.</li>
+        <li>Forminit은 스팸 방지와 접수 경로 확인을 위해 접수 시각, IP 주소, IP로 추정한 지역을 자동으로 기록합니다.</li>
+      </ul>
+      <details>
+        <summary aria-describedby="transfer"><span class="when-closed">전문 펼쳐보기</span><span class="when-open">접기</span></summary>
+        <p data-transfer-notice>제보의 국외 이전에 동의하고 ‘보내기’를 누르면, 앱이 문의 종류와 내용을 암호화된 연결(HTTPS)로 전송합니다. 입력한 답장 이메일과 포함하기로 선택한 기기 모델명·Android 버전도 함께 보냅니다.</p>
+        <p data-transfer-notice>지우킴은 제보 접수와 보관을 영국 UXPLUS LTD(Forminit, info@forminit.com)에 맡깁니다. 제보와 백업은 아일랜드의 Amazon Web Services 서버에 저장됩니다.</p>
+        <p data-transfer-notice>Forminit은 스팸 방지와 접수 경로 확인을 위해 접수 시각, IP 주소, IP로 추정한 지역을 기록합니다. 요청에 포함된 경우 기기·운영체제·브라우저 유형, 유입 주소 및 그 매개변수도 기록할 수 있습니다. 이 접속 정보는 ‘기기 정보 포함’의 선택 여부와 별도로 처리됩니다.</p>
+        <p data-transfer-notice>동의를 거부하려면 ‘동의하지 않음’을 선택하거나 전송 전에 선택을 해제하세요. 이 경우 앱을 통한 제보 전송만 제한되며 번호 추천과 보관함은 계속 이용할 수 있습니다.</p>
+        <a href="https://forminit.com/privacy-policy/">Forminit의 제보자 개인정보 처리 안내</a>
+        <a href="https://forminit.com/security/">Forminit의 저장 위치 및 보안 안내</a>
+      </details>
+    </section>
 
-    <h2>제보는 언제 삭제되나요?</h2>
-    <p>검토 중인 보관 기준은 문의 처리가 끝난 후 30일 이내에 Forminit 접수함과 운영자가 보관하는 관련 이메일에서 제보를 삭제하는 것입니다. 이 기간과 삭제 절차는 공개 전에 확정할 예정입니다.</p>
-    <p>Forminit은 접수 기록을 완전히 삭제한 뒤 해당 기록이 서비스 백업에서도 35일 이내에 만료된다고 안내합니다. 앱의 저장공간을 지워도 이미 전송한 제보는 별도로 남으므로, 삭제를 원하면 아래 이메일로 요청해 주세요.</p>
+    <section aria-labelledby="retention">
+      <h2 id="retention">제보는 언제 삭제되나요?</h2>
+      <ul class="brief" role="list">
+        <li>필요가 사라지면 바로 삭제합니다.</li>
+        <li>후속 대응 필요 시 처리 완료 후 최장 30일</li>
+        <li>Forminit에서 제보를 영구 삭제하면, 백업에 남은 사본도 그날부터 35일 안에 지워집니다.</li>
+      </ul>
+      <details>
+        <summary aria-describedby="retention"><span class="when-closed">전문 펼쳐보기</span><span class="when-open">접기</span></summary>
+        <p data-transfer-notice>일반 버그 제보와 기능 제안에 포함된 개인정보는 문의 처리에 필요한 동안 보관합니다. 후속 답변이나 오류 재확인이 필요한 경우에만 처리 완료일부터 최대 30일간 보관하며, 더 이상 필요하지 않으면 Forminit 접수함과 관련 이메일에서 지체 없이 영구 삭제합니다.</p>
+        <p data-transfer-notice>Forminit은 영구 삭제한 기록이 백업에서도 35일 이내에 만료된다고 안내합니다.</p>
+        <p>앱의 저장공간을 지워도 이미 전송한 제보는 별도로 남습니다. 삭제를 원하면 아래 이메일로 요청해 주세요.</p>
+      </details>
+    </section>
 
-    <h2>광고와 구독에서 처리하는 정보가 있나요?</h2>
-    <p>현재 버전은 앱에 포함된 테스트 광고 이미지를 표시합니다. 개발용 구독 테스트는 기기에 모의 상태를 저장하며 실제 결제나 광고 식별자 수집을 수행하지 않습니다. 실제 광고 또는 결제를 도입하면 그 버전에 적용되는 방침에 처리 항목을 안내하겠습니다.</p>
+    <section aria-labelledby="ads">
+      <h2 id="ads">광고와 구독에서 처리하는 정보가 있나요?</h2>
+      <ul class="brief" role="list">
+        <li>현재 광고와 구독은 테스트용입니다.</li>
+        <li>결제·광고 식별자 수집은 없습니다.</li>
+      </ul>
+      <details>
+        <summary aria-describedby="ads"><span class="when-closed">전문 펼쳐보기</span><span class="when-open">접기</span></summary>
+        <p>현재 버전은 앱에 포함된 테스트 광고 이미지를 표시합니다. 개발용 구독 테스트는 기기에 모의 상태를 저장하며 실제 결제나 광고 식별자 수집을 수행하지 않습니다. 실제 광고 또는 결제를 도입하면 그 버전에 적용되는 방침에 처리 항목을 안내하겠습니다.</p>
+      </details>
+    </section>
 
-    <h2>내 정보에 관해 어떻게 문의하나요?</h2>
-    <p>이지로또 운영자에게 제보 내용의 열람·정정·삭제 또는 처리정지를 요청할 수 있습니다. 제보한 날짜와 문의 종류를 함께 적어 주시면 해당 기록을 찾는 데 도움이 됩니다. 다른 사람의 제보가 공개되거나 삭제되지 않도록 요청자와 해당 기록의 관련성을 확인할 수 있습니다.</p>
-    <a href="mailto:iamchoma@gmail.com">개인정보 문의 · iamchoma@gmail.com</a>
+    <section aria-labelledby="contact">
+      <h2 id="contact">내 정보에 관해 어떻게 문의하나요?</h2>
+      <ul class="brief" role="list">
+        <li>열람·정정·삭제·처리정지 요청 가능</li>
+        <li>개인정보 담당자 김경화</li>
+        <li>이메일 iamchoma@gmail.com</li>
+      </ul>
+      <details>
+        <summary aria-describedby="contact"><span class="when-closed">전문 펼쳐보기</span><span class="when-open">접기</span></summary>
+        <p>지우킴의 개인정보 보호책임자 겸 문의 담당자는 김경화입니다. 아래 이메일로 제보 내용의 열람·정정·삭제 또는 처리정지를 요청할 수 있습니다. 제보한 날짜와 문의 종류를 함께 적어 주시면 해당 기록을 찾는 데 도움이 됩니다. 다른 사람의 제보가 공개되거나 삭제되지 않도록 요청자와 해당 기록의 관련성을 확인할 수 있습니다.</p>
+        <a href="mailto:iamchoma@gmail.com">개인정보 문의 · iamchoma@gmail.com</a>
+      </details>
+    </section>
   </main>
 </body>
 </html>
