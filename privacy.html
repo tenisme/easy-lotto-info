@@ -19,6 +19,7 @@
     h1, h2 { line-height: 1.4; }
     h1 { margin: 0; font-size: clamp(1.65rem, 5vw, 2.3rem); }
     h2 { font-size: 1.2rem; margin: 2.25rem 0 .6rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+    h3 { font-size: 1.05rem; margin: 1.4rem 0 .55rem; line-height: 1.5; }
     p { margin: .55rem 0; }
     .status { color: var(--muted); font-size: .9rem; }
     .brief { list-style: none; margin: 0 0 .45rem; padding: 0; }
@@ -93,6 +94,7 @@
         <li>앱의 ‘보내기’로 제보하려면 개인정보 국외 이전에 동의해야 합니다.</li>
         <li>제보 접수 서비스인 Forminit은 제보 내용을 아일랜드 서버에 보관합니다.</li>
         <li>Forminit은 스팸 방지와 접수 경로 확인을 위해 접수 시각, IP 주소, IP로 추정한 지역을 자동으로 기록합니다.</li>
+        <li>Google Play에 ‘데이터 공유 없음’으로 표시돼도 앱에서 보낸 제보는 Forminit에 전달됩니다.</li>
       </ul>
       <details>
         <summary aria-describedby="transfer"><span class="when-closed">전문 펼쳐보기</span><span class="when-open">접기</span></summary>
@@ -100,6 +102,10 @@
         <p data-transfer-notice>지우킴은 제보 접수와 보관을 영국 UXPLUS LTD(Forminit, info@forminit.com)에 맡깁니다. 제보와 백업은 아일랜드의 Amazon Web Services 서버에 저장됩니다.</p>
         <p data-transfer-notice>Forminit은 스팸 방지와 접수 경로 확인을 위해 접수 시각, IP 주소, IP로 추정한 지역을 기록합니다. 요청에 포함된 경우 기기·운영체제·브라우저 유형, 유입 주소 및 그 매개변수도 기록할 수 있습니다. 이 접속 정보는 ‘기기 정보 포함’의 선택 여부와 별도로 처리됩니다.</p>
         <p id="transfer-alternative">내용에 동의하지 않는 경우 담당자 이메일(<a href="mailto:iamchoma@gmail.com">iamchoma@gmail.com</a>)을 통해 직접 접수하실 수 있습니다. 단, 이메일 접수는 본 어플을 통한 접수에 비해 처리 시일이 좀 더 소요될 수 있습니다. 이 경우에도 번호 추천과 보관함은 계속 이용할 수 있습니다.</p>
+        <h3>Google Play에는 왜 데이터 공유가 없다고 표시되나요?</h3>
+        <p>이지로또는 사용자 제보의 접수와 보관을 위해 Forminit에 개인정보 처리를 위탁합니다.</p>
+        <p>Google Play의 데이터 보안 기준에서는 개발자를 대신하여 개인정보를 처리하는 서비스 제공업체로의 전송을 데이터 공유 항목에서 제외할 수 있습니다.</p>
+        <p>따라서 스토어에 데이터 공유가 없다고 표시되더라도, 제보를 보내실 경우 안내된 정보가 Forminit으로 전송됩니다.</p>
         <a href="https://forminit.com/privacy-policy/">Forminit의 제보자 개인정보 처리 안내</a>
         <a href="https://forminit.com/security/">Forminit의 저장 위치 및 보안 안내</a>
       </details>
