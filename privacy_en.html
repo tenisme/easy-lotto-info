@@ -73,7 +73,7 @@
         <p>The app remembers on your device whether the testing invitation has been shown so it only appears once. Viewing the invitation or opening the testing tools does not start recording. Recording begins when you select “Agree and start recording” in “Closed testing tools.” You can reopen the tools from More after dismissing the invitation.</p>
         <p>The app stores your recording preference and a random test code on your device. Records include this code, the app version, the date of use, the time elapsed since the session began, and random identifiers for sessions and actions.</p>
         <p>Recorded actions include opening the app, saving a Lotto slip, viewing the save notice, how you opened “View all numbers,” the first area tapped in Presets, opening the preset menu, saving a copy, starting or ending a trial, shortening the trial, and attempting a simulated subscription. Records also include screen orientation, banner height, the total number of entries on a slip, and how many entry rows were fully visible.</p>
-        <p>Records do not include your name, email address, unique device identifier, selected Lotto numbers, or slip names. In “Preview and share records,” select “Open email app” to attach all the previewed records as a CSV file. The developer receives them only after you tap “Send” in your email app. Forminit is not used for this process.</p>
+        <p>Records do not include your name, email address, unique device identifier, selected Lotto numbers, or slip names. In “Preview and share records,” select “Open email app” to attach all the previewed records as a CSV file. The developer receives them only after you tap “Send” in your email app. The feedback server (Firebase) is not used for this process.</p>
         <p>Recording continues when you reopen the app until you select “Stop recording.” Stopping prevents new records from being created and keeps existing records on the device. Selecting “Delete records on this device” stops recording and deletes the locally stored test code, consent information, activity records, and any copies the app created for sharing.</p>
         <p>Deleting records from your device does not remove email drafts or messages you already sent. Within 30 days after the closed test ends, the developer deletes the emails and attachments received, analysis materials that contain test codes, and copies of those materials. To request earlier deletion, use the privacy contact below.</p>
       </details>
@@ -97,21 +97,21 @@
       <h2 id="transfer">Where is my feedback processed?</h2>
       <ul class="brief" role="list">
         <li>Sending feedback from the app requires consent to the international transfer of personal data.</li>
-        <li>Forminit receives your feedback and stores it on servers in Ireland.</li>
-        <li>Forminit automatically logs the submission time, IP address, and region estimated from the IP address to prevent spam and identify the submission source.</li>
+        <li>Feedback is stored on Firebase (Google Cloud) servers in Seoul, and attached images are stored on servers in the United States (Oregon).</li>
+        <li>Connection information is temporarily hashed to prevent spam, and your feedback details and attached images are sent to Slack (United States) for developer notifications.</li>
       </ul>
       <details>
         <summary aria-describedby="transfer"><span class="when-closed">Read full details</span><span class="when-open">Hide details</span></summary>
         <p data-transfer-notice>When you tap “Send,” the app transmits your feedback type and message over an encrypted HTTPS connection. It also sends any reply email address or images you add, and your device model and Android version if you choose to include them.</p>
-        <p data-transfer-notice>GeeWooKim uses UK-based UXPLUS LTD (Forminit, info@forminit.com) to receive and store feedback. Submissions and backups are stored on Amazon Web Services servers in Ireland.</p>
-        <p data-transfer-notice>Forminit records the submission time, IP address, and region estimated from the IP address to prevent spam and identify the submission source. When included in the request, Forminit may also record the device, operating system, and browser types, as well as the referring address and its parameters. This connection information is handled regardless of whether you select “Include device information.”</p>
+        <p data-transfer-notice>GeeWooKim uses Google LLC’s Firebase (Google Cloud) to receive and store feedback. Feedback text and metadata are stored in Cloud Firestore in Seoul, South Korea (asia-northeast3), and attached images are stored in Cloud Storage in Oregon, United States (us-west1). When new feedback arrives, the feedback type, message, any optional reply email or device details, attached images, and a developer review link are sent to a private developer channel on Slack (Slack Technologies, LLC, United States) for timely review.</p>
+        <p data-transfer-notice>To prevent spam and abuse, the server temporarily hashes the connection IP address with a secret key to count hourly submissions, and automatically deletes that record after about two hours. This handling occurs regardless of whether you select “Include device information.”</p>
         <p id="transfer-alternative">If you do not consent, you can email your feedback directly to <a href="mailto:iamchoma@gmail.com">iamchoma@gmail.com</a>. Email submissions may take longer to process. You can continue to use number generation and Library.</p>
-        <h3>Does processing feedback through Forminit count as data sharing on Google Play?</h3>
-        <p>Easy Lotto uses Forminit as a service provider to receive and store user feedback.</p>
+        <h3>Does processing feedback through Firebase count as data sharing on Google Play?</h3>
+        <p>Easy Lotto uses Firebase (Google Cloud) as a service provider to receive and store user feedback.</p>
         <p>Under Google Play’s Data safety rules, transfers to a service provider that processes personal data on the developer’s behalf may be excluded from the definition of data sharing.</p>
-        <p>When you send feedback, the information described above is transmitted to Forminit. See Ads and subscriptions below for information about advertising services.</p>
-        <a href="https://forminit.com/privacy-policy/">Forminit’s privacy policy for submitters</a>
-        <a href="https://forminit.com/security/">Forminit’s storage locations and security</a>
+        <p>When you send feedback, the information described above is transmitted to Firebase (Google Cloud). See Ads and subscriptions below for information about advertising services.</p>
+        <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>
+        <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>
       </details>
     </section>
 
@@ -119,12 +119,12 @@
       <h2 id="retention">When is feedback deleted?</h2>
       <ul class="brief" role="list">
         <li>We delete feedback as soon as it is no longer needed.</li>
-        <li>If follow-up is needed, we keep it for up to 30 days after the report has been handled.</li>
-        <li>After feedback is permanently deleted from Forminit, copies in backups are deleted within 35 days of that deletion.</li>
+        <li>Submitted feedback and attached images are kept for up to 30 days.</li>
+        <li>After 30 days, they become eligible for automatic deletion in Firebase.</li>
       </ul>
       <details>
         <summary aria-describedby="retention"><span class="when-closed">Read full details</span><span class="when-open">Hide details</span></summary>
-        <p data-transfer-notice>Personal data and images included in bug reports and feature suggestions are kept for as long as needed to handle the report. If a follow-up response or further investigation is required, they are retained for up to 30 days after processing is complete. Once they are no longer needed, they are permanently deleted from the Forminit inbox and related emails without delay. After feedback is permanently deleted from Forminit, backup copies are deleted within 35 days of that deletion.</p>
+        <p data-transfer-notice>Personal data and images included in bug reports and feature suggestions are kept for as long as needed to handle the report, and are automatically deleted from Firebase (Firestore and Cloud Storage) up to 30 days after submission. Messages and attachments delivered to the private developer Slack channel are also deleted without delay once they are no longer needed.</p>
         <p>Clearing the app’s storage does not delete feedback you already sent. You can request deletion using the email address below.</p>
       </details>
     </section>
