@@ -44,7 +44,7 @@
   <main>
     <nav class="lang-switch" aria-label="Language"><a href="privacy.html" lang="ko">한국어</a><strong>English</strong></nav>
     <h1>Easy Lotto Privacy Policy</h1>
-    <p class="status">Effective date <time datetime="2027-01-01">January 1, 2027</time></p>
+    <p class="status">Effective date <time datetime="2027-01-02">January 2, 2027</time></p>
     <p>Easy Lotto is operated by GeeWooKim. You can use Easy Lotto without creating an account. This policy explains how we handle information when you save numbers or presets, record activity during closed testing, send feedback, or see ads.</p>
 
     <section aria-labelledby="numbers">
@@ -134,12 +134,13 @@
       <ul class="brief" role="list">
         <li>The Android app requests non-personalized banner ads from Google AdMob.</li>
         <li>Google may process connection and device information when loading ads.</li>
-        <li>The production release does not currently offer paid subscriptions.</li>
+        <li>Ad-free subscriptions are billed through Google Play, and the app sends the purchase token to a verification server to confirm subscription status.</li>
       </ul>
       <details>
         <summary aria-describedby="ads"><span class="when-closed">Read full details</span><span class="when-open">Hide details</span></summary>
         <p>For ad delivery, analytics, and fraud prevention, the Google Mobile Ads SDK may automatically collect and share IP addresses and approximate location inferred from them, app launches and ad interactions, crash and performance diagnostics, and device or account identifiers. Depending on device settings, identifiers can include the advertising ID and app set ID. Data is encrypted in transit using TLS.</p>
-        <p>The app does not include your Favorites, saved entries, custom rules, or feedback in ad requests. Free trial and simulated subscription states provided only in closed testing builds are stored on your device and incur no charges.</p>
+        <p>The app does not include your Favorites, saved entries, custom rules, or feedback in ad requests. Banner ads are not requested while an ad-free subscription or 7-day free trial is active.</p>
+        <p>Ad-free subscriptions are processed through Google Play Billing; payment method details are handled directly by Google Play and are not shared with GeeWooKim. To verify whether your subscription is active, its expiration date, and its auto-renewal status, the app transmits the Google Play purchase token over an encrypted HTTPS connection to a Firebase (Google Cloud, Seoul region) verification server. You can manage or cancel your subscription at any time in Google Play. Your 7-day free trial status is stored only on your device and never renews automatically.</p>
         <p>When Google requires privacy options to be available, you can change your choices under More → Ad privacy settings.</p>
         <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>
       </details>
